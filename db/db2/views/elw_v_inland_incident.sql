@@ -1,0 +1,16 @@
+-- View ELW.V_INLAND_INCIDENT: read-only projection of inland incident for the portal and reporting
+CREATE VIEW ELW.V_INLAND_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.INLAND_REF,
+         t.UPDATED_TS,
+         t.COUNTRY_CODE,
+         t.PORT_OF_LOADING,
+         t.STATUS_CODE,
+         t.EXPIRY_DATE,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM ELW.INLAND_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON ELW.V_INLAND_INCIDENT TO ELWREAD;

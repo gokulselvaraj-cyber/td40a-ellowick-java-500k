@@ -1,0 +1,16 @@
+-- View ELW.V_STORAGE_WARRANTY: read-only projection of storage warranty for the portal and reporting
+CREATE VIEW ELW.V_STORAGE_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.STORAGE_REF,
+         t.EFFECTIVE_DATE,
+         t.SURVEYOR_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_TS,
+         t.LIEN_FLAG,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM ELW.STORAGE_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON ELW.V_STORAGE_WARRANTY TO ELWREAD;

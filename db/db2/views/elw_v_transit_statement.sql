@@ -1,0 +1,16 @@
+-- View ELW.V_TRANSIT_STATEMENT: read-only projection of transit statement for the portal and reporting
+CREATE VIEW ELW.V_TRANSIT_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.TRANSIT_REF,
+         t.PORT_OF_DISCHARGE,
+         t.COUNTRY_CODE,
+         t.BROKER_REF,
+         t.CANCELLED_FLAG,
+         t.PERIL_CODE,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM ELW.TRANSIT_STATEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON ELW.V_TRANSIT_STATEMENT TO ELWREAD;

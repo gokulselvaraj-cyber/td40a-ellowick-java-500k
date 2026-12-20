@@ -1,0 +1,16 @@
+-- View ELW.V_CARGO_CURRENCY: read-only projection of cargo currency for the portal and reporting
+CREATE VIEW ELW.V_CARGO_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.CARGO_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.SUM_INSURED,
+         t.PERIL_CODE,
+         t.LIEN_FLAG,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM ELW.CARGO_CURRENCY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON ELW.V_CARGO_CURRENCY TO ELWREAD;

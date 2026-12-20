@@ -1,0 +1,16 @@
+-- View ELW.V_MARINE_DEDUCTIBLE: read-only projection of marine deductible for the portal and reporting
+CREATE VIEW ELW.V_MARINE_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.MARINE_REF,
+         t.CREATED_BY,
+         t.CREATED_TS,
+         t.LINE_COUNT,
+         t.SUM_INSURED,
+         t.UPDATED_TS,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM ELW.MARINE_DEDUCTIBLE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON ELW.V_MARINE_DEDUCTIBLE TO ELWREAD;

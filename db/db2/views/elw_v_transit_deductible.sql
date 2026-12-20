@@ -1,0 +1,16 @@
+-- View ELW.V_TRANSIT_DEDUCTIBLE: read-only projection of transit deductible for the portal and reporting
+CREATE VIEW ELW.V_TRANSIT_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.TRANSIT_REF,
+         t.CARGO_CLASS,
+         t.EFFECTIVE_DATE,
+         t.SUM_INSURED,
+         t.CREATED_BY,
+         t.COUNTRY_CODE,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM ELW.TRANSIT_DEDUCTIBLE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON ELW.V_TRANSIT_DEDUCTIBLE TO ELWREAD;

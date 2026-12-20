@@ -1,0 +1,16 @@
+-- View ELW.V_FLEET_CURRENCY: read-only projection of fleet currency for the portal and reporting
+CREATE VIEW ELW.V_FLEET_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.FLEET_REF,
+         t.CURRENCY_CODE,
+         t.CREATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.CREATED_BY,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM ELW.FLEET_CURRENCY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON ELW.V_FLEET_CURRENCY TO ELWREAD;

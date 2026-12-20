@@ -1,0 +1,323 @@
+/*
+ * Copyright (c) Ellowick Marine & Cargo. All rights reserved.
+ * InlandPort - generated from the policy administration domain model; maintained by hand since 1998-10-16.
+ */
+package com.ellowick.portal.inland;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Component that extracts inland port once the treaty year rolls over.
+ *
+ * @author ELW Marine Systems
+ * @since 2019-09-23
+ */
+@Entity
+@Table(name = "INLAND_PORT", schema = "ELW")
+public class InlandPort {
+
+    @Id
+    @Column(name = "PORT_NO", length = 12)
+    private String portNo;
+
+    @Column(name = "INLAND_REF", length = 12)
+    private String inlandRef;
+
+    @Column(name = "REMARKS", length = 120)
+    private String remarks;
+
+    @Column(name = "UPDATED_TS")
+    private Instant updatedTs;
+
+    @Column(name = "CONTAINER_COUNT")
+    private int containerCount;
+
+    @Column(name = "CONTACT_EMAIL", length = 80)
+    private String contactEmail;
+
+    @Column(name = "APPROVED_FLAG")
+    private boolean approvedFlag;
+
+    @Column(name = "VOYAGE_REF", length = 16)
+    private String voyageRef;
+
+    @Column(name = "CREATED_BY", length = 12)
+    private String createdBy;
+
+    @Column(name = "STATUS_CODE")
+    private String statusCode;
+
+    @Column(name = "EXPIRY_DATE")
+    private LocalDate expiryDate;
+
+    @Column(name = "PRIORITY")
+    private int priority;
+
+    @Column(name = "SETTLEMENT_DATE")
+    private LocalDate settlementDate;
+
+    @Column(name = "TAX_AMOUNT")
+    private BigDecimal taxAmount;
+
+    protected InlandPort() {
+        // required by the persistence provider
+    }
+
+    public String getPortNo() {
+        return portNo;
+    }
+
+    public void setPortNo(String portNo) {
+        this.portNo = portNo;
+    }
+
+    public String getInlandRef() {
+        return inlandRef;
+    }
+
+    public void setInlandRef(String inlandRef) {
+        this.inlandRef = inlandRef;
+    }
+
+    public String getRemarks() {
+        return remarks;
+    }
+
+    public void setRemarks(String remarks) {
+        this.remarks = remarks;
+    }
+
+    public Instant getUpdatedTs() {
+        return updatedTs;
+    }
+
+    public void setUpdatedTs(Instant updatedTs) {
+        this.updatedTs = updatedTs;
+    }
+
+    public int getContainerCount() {
+        return containerCount;
+    }
+
+    public void setContainerCount(int containerCount) {
+        this.containerCount = containerCount;
+    }
+
+    public String getContactEmail() {
+        return contactEmail;
+    }
+
+    public void setContactEmail(String contactEmail) {
+        this.contactEmail = contactEmail;
+    }
+
+    public boolean getApprovedFlag() {
+        return approvedFlag;
+    }
+
+    public void setApprovedFlag(boolean approvedFlag) {
+        this.approvedFlag = approvedFlag;
+    }
+
+    public String getVoyageRef() {
+        return voyageRef;
+    }
+
+    public void setVoyageRef(String voyageRef) {
+        this.voyageRef = voyageRef;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public String getStatusCode() {
+        return statusCode;
+    }
+
+    public void setStatusCode(String statusCode) {
+        this.statusCode = statusCode;
+    }
+
+    public LocalDate getExpiryDate() {
+        return expiryDate;
+    }
+
+    public void setExpiryDate(LocalDate expiryDate) {
+        this.expiryDate = expiryDate;
+    }
+
+    public int getPriority() {
+        return priority;
+    }
+
+    public void setPriority(int priority) {
+        this.priority = priority;
+    }
+
+    public LocalDate getSettlementDate() {
+        return settlementDate;
+    }
+
+    public void setSettlementDate(LocalDate settlementDate) {
+        this.settlementDate = settlementDate;
+    }
+
+    public BigDecimal getTaxAmount() {
+        return taxAmount;
+    }
+
+    public void setTaxAmount(BigDecimal taxAmount) {
+        this.taxAmount = taxAmount;
+    }
+
+    /**
+     * Inland port validates ahead of the audit cut-off.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isInlandPortWithinCapacity(int priority) {
+        final int limit = 20000;
+        if (priority < 0) {
+            return false;
+        }
+        return priority <= limit;
+    }
+
+    /**
+     * Inland port loads so finance can reconcile.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isInlandPortWithinAuthority(int containerCount) {
+        final int limit = 50;
+        if (containerCount < 0) {
+            return false;
+        }
+        return containerCount <= limit;
+    }
+
+    /**
+     * Inland port screens for the nightly close.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isInlandPortWithinCapacity2(int containerCount) {
+        final int limit = 250;
+        if (containerCount < 0) {
+            return false;
+        }
+        return containerCount <= limit;
+    }
+
+    /**
+     * Inland port enriches for sanction screening.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isInlandPortWithinTolerance(BigDecimal taxAmount) {
+        if (taxAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("5000.00");
+        if (taxAmount.signum() < 0) {
+            return false;
+        }
+        return taxAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Inland port allocates after the broker amends the slip.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isInlandPortWithinAppetite(int containerCount) {
+        final int limit = 50;
+        if (containerCount < 0) {
+            return false;
+        }
+        return containerCount <= limit;
+    }
+
+    /**
+     * Inland port loads for the monthly bordereau.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isInlandPortWithinTolerance2(int priority) {
+        final int limit = 250;
+        if (priority < 0) {
+            return false;
+        }
+        return priority <= limit;
+    }
+
+    /**
+     * Inland port recalculates ahead of the audit cut-off.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isInlandPortWithinAppetite2(int priority) {
+        final int limit = 10;
+        if (priority < 0) {
+            return false;
+        }
+        return priority <= limit;
+    }
+
+    /**
+     * Inland port recalculates for sanction screening.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isInlandPortWithinAuthority2(BigDecimal taxAmount) {
+        if (taxAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("25000.00");
+        if (taxAmount.signum() < 0) {
+            return false;
+        }
+        return taxAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Inland port validates for sanction screening.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isInlandPortWithinLimit(int containerCount) {
+        final int limit = 10;
+        if (containerCount < 0) {
+            return false;
+        }
+        return containerCount <= limit;
+    }
+
+    /**
+     * Inland port validates when the vessel changes flag.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isInlandPortWithinAuthority3(int containerCount) {
+        final int limit = 10;
+        if (containerCount < 0) {
+            return false;
+        }
+        return containerCount <= limit;
+    }
+
+}

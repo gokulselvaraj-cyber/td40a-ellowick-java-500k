@@ -1,0 +1,16 @@
+-- View ELW.V_FLEET_STATEMENT: read-only projection of fleet statement for the portal and reporting
+CREATE VIEW ELW.V_FLEET_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.FLEET_REF,
+         t.SURVEYOR_REF,
+         t.CANCELLED_FLAG,
+         t.CREATED_TS,
+         t.CONTAINER_COUNT,
+         t.RATE_PCT,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM ELW.FLEET_STATEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON ELW.V_FLEET_STATEMENT TO ELWREAD;

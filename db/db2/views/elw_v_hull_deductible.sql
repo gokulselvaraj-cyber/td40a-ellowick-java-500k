@@ -1,0 +1,16 @@
+-- View ELW.V_HULL_DEDUCTIBLE: read-only projection of hull deductible for the portal and reporting
+CREATE VIEW ELW.V_HULL_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.HULL_REF,
+         t.PERIL_CODE,
+         t.INSURED_NAME,
+         t.EXPIRY_DATE,
+         t.LINE_COUNT,
+         t.PORT_OF_DISCHARGE,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM ELW.HULL_DEDUCTIBLE t
+   WHERE t.DEDUCTIBLE_NO IS NOT NULL
+;
+
+GRANT SELECT ON ELW.V_HULL_DEDUCTIBLE TO ELWREAD;

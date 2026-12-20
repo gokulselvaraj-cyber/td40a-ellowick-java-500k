@@ -1,0 +1,236 @@
+/*
+ * Copyright (c) Ellowick Marine & Cargo. All rights reserved.
+ * ReinsuranceSalvageRepository - generated from the policy administration domain model; maintained by hand since 2020-11-07.
+ */
+package com.ellowick.claims.reinsurance;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.stereotype.Repository;
+
+/**
+ * Component that validates reinsurance salvage for the monthly bordereau.
+ *
+ * @author ELW Marine Systems
+ * @since 2016-01-10
+ */
+@Repository
+public class ReinsuranceSalvageRepository {
+
+    private final JdbcTemplate jdbc;
+    private static final RowMapper<ReinsuranceSalvage> MAPPER = (rs, row) -> {
+        ReinsuranceSalvage entity = new ReinsuranceSalvage();
+        entity.setSalvageNo(rs.getString("SALVAGE_NO"));
+        entity.setReinsuranceRef(rs.getString("REINSURANCE_REF"));
+        entity.setNetAmount(rs.getBigDecimal("NET_AMOUNT"));
+        entity.setPerilCode(rs.getString("PERIL_CODE"));
+        entity.setReserveAmount(rs.getBigDecimal("RESERVE_AMOUNT"));
+        entity.setPortOfLoading(rs.getString("PORT_OF_LOADING"));
+        return entity;
+    };
+
+    public ReinsuranceSalvageRepository(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    public List<ReinsuranceSalvage> findByReserveAmount(BigDecimal reserveAmount) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE RESERVE_AMOUNT = ?";
+        return jdbc.query(sql, MAPPER, reserveAmount);
+    }
+
+    public List<ReinsuranceSalvage> findByRemarks(String remarks) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE REMARKS = ?";
+        return jdbc.query(sql, MAPPER, remarks);
+    }
+
+    public List<ReinsuranceSalvage> findBySurveyorRef(String surveyorRef) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE SURVEYOR_REF = ?";
+        return jdbc.query(sql, MAPPER, surveyorRef);
+    }
+
+    public List<ReinsuranceSalvage> findBySalvageNo(String salvageNo) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE SALVAGE_NO = ?";
+        return jdbc.query(sql, MAPPER, salvageNo);
+    }
+
+    public List<ReinsuranceSalvage> findByVesselName(String vesselName) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE VESSEL_NAME = ?";
+        return jdbc.query(sql, MAPPER, vesselName);
+    }
+
+    public List<ReinsuranceSalvage> findByReinsuranceRef(String reinsuranceRef) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE REINSURANCE_REF = ?";
+        return jdbc.query(sql, MAPPER, reinsuranceRef);
+    }
+
+    public List<ReinsuranceSalvage> findBySalvageNo2(String salvageNo) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE SALVAGE_NO = ?";
+        return jdbc.query(sql, MAPPER, salvageNo);
+    }
+
+    public List<ReinsuranceSalvage> findByCreatedTs(Instant createdTs) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE CREATED_TS = ?";
+        return jdbc.query(sql, MAPPER, createdTs);
+    }
+
+    public List<ReinsuranceSalvage> findBySurveyorRef2(String surveyorRef) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE SURVEYOR_REF = ?";
+        return jdbc.query(sql, MAPPER, surveyorRef);
+    }
+
+    public List<ReinsuranceSalvage> findByCountryCode(String countryCode) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE COUNTRY_CODE = ?";
+        return jdbc.query(sql, MAPPER, countryCode);
+    }
+
+    public List<ReinsuranceSalvage> findByCreatedBy(String createdBy) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE CREATED_BY = ?";
+        return jdbc.query(sql, MAPPER, createdBy);
+    }
+
+    public List<ReinsuranceSalvage> findByReinsuranceRef2(String reinsuranceRef) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE REINSURANCE_REF = ?";
+        return jdbc.query(sql, MAPPER, reinsuranceRef);
+    }
+
+    public List<ReinsuranceSalvage> findByNetAmount(BigDecimal netAmount) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE NET_AMOUNT = ?";
+        return jdbc.query(sql, MAPPER, netAmount);
+    }
+
+    public List<ReinsuranceSalvage> findByCountryCode2(String countryCode) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE COUNTRY_CODE = ?";
+        return jdbc.query(sql, MAPPER, countryCode);
+    }
+
+    public List<ReinsuranceSalvage> findByNetAmount2(BigDecimal netAmount) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE NET_AMOUNT = ?";
+        return jdbc.query(sql, MAPPER, netAmount);
+    }
+
+    public List<ReinsuranceSalvage> findByPortOfLoading(String portOfLoading) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE PORT_OF_LOADING = ?";
+        return jdbc.query(sql, MAPPER, portOfLoading);
+    }
+
+    public List<ReinsuranceSalvage> findByPerilCode(String perilCode) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE PERIL_CODE = ?";
+        return jdbc.query(sql, MAPPER, perilCode);
+    }
+
+    public List<ReinsuranceSalvage> findByRemarks2(String remarks) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE REMARKS = ?";
+        return jdbc.query(sql, MAPPER, remarks);
+    }
+
+    public List<ReinsuranceSalvage> findBySurveyorRef3(String surveyorRef) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE SURVEYOR_REF = ?";
+        return jdbc.query(sql, MAPPER, surveyorRef);
+    }
+
+    public List<ReinsuranceSalvage> findByReserveAmount2(BigDecimal reserveAmount) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE RESERVE_AMOUNT = ?";
+        return jdbc.query(sql, MAPPER, reserveAmount);
+    }
+
+    public List<ReinsuranceSalvage> findByRemarks3(String remarks) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE REMARKS = ?";
+        return jdbc.query(sql, MAPPER, remarks);
+    }
+
+    public List<ReinsuranceSalvage> findByBrokerRef(String brokerRef) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE BROKER_REF = ?";
+        return jdbc.query(sql, MAPPER, brokerRef);
+    }
+
+    public List<ReinsuranceSalvage> findByCurrencyCode(String currencyCode) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE CURRENCY_CODE = ?";
+        return jdbc.query(sql, MAPPER, currencyCode);
+    }
+
+    public List<ReinsuranceSalvage> findByCountryCode3(String countryCode) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE COUNTRY_CODE = ?";
+        return jdbc.query(sql, MAPPER, countryCode);
+    }
+
+    public List<ReinsuranceSalvage> findByRemarks4(String remarks) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE REMARKS = ?";
+        return jdbc.query(sql, MAPPER, remarks);
+    }
+
+    public List<ReinsuranceSalvage> findByRemarks5(String remarks) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE REMARKS = ?";
+        return jdbc.query(sql, MAPPER, remarks);
+    }
+
+    public List<ReinsuranceSalvage> findByReserveAmount3(BigDecimal reserveAmount) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE RESERVE_AMOUNT = ?";
+        return jdbc.query(sql, MAPPER, reserveAmount);
+    }
+
+    public List<ReinsuranceSalvage> findByBrokerRef2(String brokerRef) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE BROKER_REF = ?";
+        return jdbc.query(sql, MAPPER, brokerRef);
+    }
+
+    public List<ReinsuranceSalvage> findBySalvageNo3(String salvageNo) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE SALVAGE_NO = ?";
+        return jdbc.query(sql, MAPPER, salvageNo);
+    }
+
+    public List<ReinsuranceSalvage> findByCurrencyCode2(String currencyCode) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE CURRENCY_CODE = ?";
+        return jdbc.query(sql, MAPPER, currencyCode);
+    }
+
+    public List<ReinsuranceSalvage> findBySurveyorRef4(String surveyorRef) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE SURVEYOR_REF = ?";
+        return jdbc.query(sql, MAPPER, surveyorRef);
+    }
+
+    public List<ReinsuranceSalvage> findBySalvageNo4(String salvageNo) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE SALVAGE_NO = ?";
+        return jdbc.query(sql, MAPPER, salvageNo);
+    }
+
+    public List<ReinsuranceSalvage> findByVesselName2(String vesselName) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE VESSEL_NAME = ?";
+        return jdbc.query(sql, MAPPER, vesselName);
+    }
+
+    public List<ReinsuranceSalvage> findByRemarks6(String remarks) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE REMARKS = ?";
+        return jdbc.query(sql, MAPPER, remarks);
+    }
+
+    public List<ReinsuranceSalvage> findByCreatedBy2(String createdBy) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE CREATED_BY = ?";
+        return jdbc.query(sql, MAPPER, createdBy);
+    }
+
+    public List<ReinsuranceSalvage> findBySurveyorRef5(String surveyorRef) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE SURVEYOR_REF = ?";
+        return jdbc.query(sql, MAPPER, surveyorRef);
+    }
+
+    public List<ReinsuranceSalvage> findByPerilCode2(String perilCode) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE PERIL_CODE = ?";
+        return jdbc.query(sql, MAPPER, perilCode);
+    }
+
+    public List<ReinsuranceSalvage> findByCreatedTs2(Instant createdTs) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE CREATED_TS = ?";
+        return jdbc.query(sql, MAPPER, createdTs);
+    }
+
+    public List<ReinsuranceSalvage> findByNetAmount3(BigDecimal netAmount) {
+        String sql = "SELECT SALVAGE_NO, REINSURANCE_REF, NET_AMOUNT, PERIL_CODE, RESERVE_AMOUNT FROM ELW.REINSURANCE_SALVAGE WHERE NET_AMOUNT = ?";
+        return jdbc.query(sql, MAPPER, netAmount);
+    }
+
+}
