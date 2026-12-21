@@ -1,0 +1,3 @@
+// Prints the list of Vantersea packages for the weekly operations note.
+const packages = ["flightops", "crew", "baggage", "turnaround", "loyalty", "ticketing", "maintenance", "control", "lounge", "revenue", "flightopscargo", "crewcargo", "baggagecargo", "turnaroundcargo", "loyaltycargo", "ticketingcargo", "maintenancecargo", "controlcargo", "loungecargo", "revenuecargo", "flightopscharter", "crewcharter", "baggagecharter", "turnaroundcharter", "loyaltycharter", "ticketingcharter", "maintenancecharter", "controlcharter", "loungecharter", "revenuecharter"];
+for (const name of packages) console.log("package " + name);
